@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorva: Live TV &amp; IPTV Player for Android TV and Fire TV</title>
+  <meta name="description" content="Dorva is a remote-first Android TV and Amazon Fire TV player for your Xtream Codes account. Watch live channels, movies, and series from your own provider.">
+  <meta name="theme-color" content="#19130F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand-link" href="index.html" aria-label="Dorva home">
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="navDorvaGrad" x1="23.6" y1="7" x2="81.5" y2="93" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE694" />
+                <stop offset="100%" stop-color="#FF911E" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#navDorvaGrad)" d="M12,7 H45 C104,7 104,93 45,93 H39 V75 H45 C79,75 79,25 45,25 H30 V93 H12 Z" />
+            <path class="door-hinge" fill="#FFAE36" d="M39,34 L55,42 V68 L39,75 Z" />
+          </svg>
+          <svg class="brand-wordmark" viewBox="0 0 296 76" aria-hidden="true">
+            <path fill="#FFF6E4" d="M0,0 H29 C80,0 80,74 29,74 H0 Z M16,15 V59 H29 C59,59 59,15 29,15 Z
+              M73,47 C73,8 132,8 132,47 C132,86 73,86 73,47 Z M88,47 C88,68 117,68 117,47 C117,26 88,26 88,47 Z
+              M140,20 H155 V29 Q160,17 175,19 V34 Q155,33 155,51 V74 H140 Z
+              M178,20 H194 L208,57 L222,20 H238 L216,74 H200 Z
+              M281,20 H296 V74 H281 V68 C266,85 238,73 238,47 C238,21 266,9 281,26 Z M253,47 C253,68 282,68 282,47 C282,26 253,26 253,47 Z" />
+          </svg>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#setup">Setup</a></li>
+          <li><a href="#support">Support</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Android TV &amp; Amazon Fire TV</span>
+          </div>
+          <h1 class="hero-title">
+            A doorway to <span class="hero-title-accent">your TV library</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Dorva plays live channels, movies, and series from your Xtream Codes provider on Android TV and Fire TV, controlled from the couch with your TV remote.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#setup">How to set up</a>
+            <a class="btn btn--secondary" href="#support">Get support</a>
+            <a class="btn btn--secondary" href="privacy.html">Privacy policy</a>
+          </div>
+          <div class="platform-pills" aria-label="Compatibility summary">
+            <span>Fire OS 6+ &amp; Android TV 6.0+</span>
+            <span>English &amp; Arabic menus</span>
+            <span>No ads or tracking</span>
+          </div>
+        </div>
+
+        <div class="tv-showcase" aria-label="Interactive preview of Dorva on a television screen">
+          <div class="tv-controls-bar">
+            <div class="segmented" data-segmented>
+              <div class="segmented-list" role="tablist" aria-label="Preview sections">
+                <button
+                  class="segmented-btn"
+                  type="button"
+                  role="tab"
+                  id="tab-live"
+                  aria-selected="true"
+                  aria-controls="tv-stage-panel"
+                  data-stage-tab="live"
+                >Live TV</button>
+                <button
+                  class="segmented-btn"
+                  type="button"
+                  role="tab"
+                  id="tab-movies"
+                  aria-selected="false"
+                  aria-controls="tv-stage-panel"
+                  tabindex="-1"
+                  data-stage-tab="movies"
+                >Movies</button>
+                <button
+                  class="segmented-btn"
+                  type="button"
+                  role="tab"
+                  id="tab-series"
+                  aria-selected="false"
+                  aria-controls="tv-stage-panel"
+                  tabindex="-1"
+                  data-stage-tab="series"
+                >Series</button>
+              </div>
+              <div class="segmented-overlay" data-segmented-overlay aria-hidden="true">
+                <span class="segmented-overlay-label">Live TV</span>
+                <span class="segmented-overlay-label">Movies</span>
+                <span class="segmented-overlay-label">Series</span>
+              </div>
+            </div>
+            <p class="stage-hint">Switch tabs, select a card, or drag the row to preview TV focus.</p>
+          </div>
+
+          <div class="tv-bezel">
+            <div class="tv-screen" id="tv-stage-panel" role="tabpanel" aria-labelledby="tab-live">
+              <aside class="tv-rail" aria-label="Sample TV navigation rail">
+                <div class="tv-rail-brand">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="railDorvaGrad" x1="23.6" y1="7" x2="81.5" y2="93" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFE694" />
+                        <stop offset="100%" stop-color="#FF911E" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#railDorvaGrad)" d="M12,7 H45 C104,7 104,93 45,93 H39 V75 H45 C79,75 79,25 45,25 H30 V93 H12 Z" />
+                    <path fill="#FFAE36" d="M39,34 L55,42 V68 L39,75 Z" />
+                  </svg>
+                  <span>Dorva</span>
+                </div>
+                <button class="tv-rail-item" type="button" aria-selected="true" data-rail-tab="live">
+                  <span>Live TV</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+                <button class="tv-rail-item" type="button" aria-selected="false" data-rail-tab="movies">
+                  <span>Movies</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+                <button class="tv-rail-item" type="button" aria-selected="false" data-rail-tab="series">
+                  <span>Series</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+                <div class="tv-rail-meta">
+                  Sample layout with open titles.<br>
+                  Package: <code>com.dorva.app</code>
+                </div>
+              </aside>
+
+              <div class="tv-main">
+                <div class="tv-spotlight" data-tv-spotlight>
+                  <div>
+                    <span class="tv-badge" data-spotlight-badge>Live TV</span>
+                    <h2 class="tv-spotlight-title" data-spotlight-title>World News Desk</h2>
+                    <p class="tv-spotlight-meta" data-spotlight-meta>LIVE · 1080p · Category: News · Channel 01</p>
+                  </div>
+                </div>
+
+                <div class="tv-track-viewport" data-tv-viewport aria-label="Sample TV row">
+                  <div class="tv-cards" data-tv-track></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-section" aria-labelledby="notice-heading">
+      <div class="container">
+        <div class="notice-card">
+          <div class="notice-icon" aria-hidden="true">i</div>
+          <div>
+            <h2 id="notice-heading">Media player only: no channels or subscriptions included</h2>
+            <p>
+              Dorva does not provide, host, sell, or include TV channels, movies, series, playlists, or IPTV subscriptions. You must supply your own authorized Xtream Codes account (server URL, username, and password). Dorva is not affiliated with any IPTV provider or media rights holder.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Features</p>
+          <h2 class="section-title" id="features-heading">Built for the TV remote, from sign-in to playback</h2>
+          <p class="section-desc">
+            Every screen uses large focus states, D-pad navigation, and local caching so large catalogs respond immediately on Fire TV sticks and Android TV boxes.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal" style="--stagger: 0ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="14" rx="2" />
+                <path d="M8 21h8" />
+                <path d="M12 18v3" />
+              </svg>
+            </div>
+            <h3>One home screen for your library</h3>
+            <p>Reach Recently Added titles, Favourites, and your last 15 watched channels, movies, and series from a single rail.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger: 50ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </div>
+            <h3>Media3 ExoPlayer playback</h3>
+            <p>Streams HLS and MPEG-TS feeds with saved resume positions, automatic next-episode playback, and a quick in-player channel or episode drawer.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger: 100ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </div>
+            <h3>Fast local cache &amp; search</h3>
+            <p>Dorva prefetches and caches your catalog on the TV after sign-in, so category filtering, sorting, and English or Arabic search stay instant.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger: 150ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+            </div>
+            <h3>English &amp; Arabic interface</h3>
+            <p>Switch app menus between English and Arabic independently of your TV language, and pick a preferred audio track language for playback.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger: 200ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3>Encrypted local credentials</h3>
+            <p>Your server URL, username, and password are encrypted on your TV using Android Keystore AES-256 and excluded from cloud backups.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--stagger: 250ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.25" />
+              </svg>
+            </div>
+            <h3>Three living-room themes</h3>
+            <p>Choose Classic, Midnight, or Ocean color schemes in Settings to match your room lighting while keeping text readable from 10 feet away.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup" aria-labelledby="setup-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Getting started</p>
+          <h2 class="section-title" id="setup-heading">Sign in with your Xtream Codes provider</h2>
+          <p class="section-desc">
+            You only need the login details issued by your IPTV provider.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal" style="--stagger: 0ms">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>Install Dorva on your TV</h3>
+            <p>Download Dorva from the Amazon Appstore on Fire TV (Fire OS 6 or newer) or Google Play on Android TV and Google TV (Android 6.0 or newer).</p>
+          </article>
+
+          <article class="step-card reveal" style="--stagger: 60ms">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>Enter your provider details</h3>
+            <p>Open Dorva and type the Server URL (including <code>http://</code> or <code>https://</code> and port if required), Username, and Password from your provider.</p>
+          </article>
+
+          <article class="step-card reveal" style="--stagger: 120ms">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>Browse with your remote</h3>
+            <p>Use the D-pad to switch between Live TV, Movies, and Series. Press Back to step out of any screen, or press Back on Home to close the app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Support &amp; FAQ</p>
+          <h2 class="section-title" id="support-heading">Need help with Dorva?</h2>
+          <p class="section-desc">
+            Send a message with your TV model, Fire OS or Android TV version, and what happened when the problem occurred.
+          </p>
+        </div>
+
+        <div class="support-layout">
+          <aside class="support-panel">
+            <h3>Contact developer support</h3>
+            <p>For bug reports, playback issues, or privacy questions, email us directly.</p>
+            <div class="support-email-box" id="support-email-text">ask.fares@icloud.com</div>
+            <div class="support-actions">
+              <a class="btn btn--primary" href="mailto:ask.fares@icloud.com?subject=Dorva%20Support">Email support</a>
+              <button
+                class="btn btn--secondary"
+                type="button"
+                data-copy-email="ask.fares@icloud.com"
+              >
+                <span class="copy-label" data-copy-label>Copy email</span>
+              </button>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-copy-status></p>
+
+            <dl class="support-meta">
+              <dt>App name</dt>
+              <dd>Dorva: Live TV &amp; IPTV Player</dd>
+              <dt>Package ID</dt>
+              <dd><code>com.dorva.app</code></dd>
+              <dt>Minimum OS</dt>
+              <dd>Android TV 6.0 (API 23) / Fire OS 6</dd>
+              <dt>Privacy policy</dt>
+              <dd><a class="inline-link" href="privacy.html">Read full privacy policy</a></dd>
+            </dl>
+          </aside>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span>Does Dorva include channels, movies, or an IPTV subscription?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>No. Dorva is a media player only. You must sign in with an active Xtream Codes account from a provider you already use.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Why did sign-in fail or time out?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>Check that your Server URL starts with <code>http://</code> or <code>https://</code> and includes any port number your provider gave you. Also verify there are no trailing spaces in your username or password and that your subscription is still active.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Which Fire TV and Android TV models work with Dorva?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>Dorva runs on Android TV and Google TV devices on Android 6.0 (API 23) or higher, and Amazon Fire TV devices running Fire OS 6, 7, 8, or 14. Older Fire OS 5 sticks and Vega OS sticks do not run Android APK packages.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>How do I erase my saved login and watch history?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>Open Account inside Dorva and choose Log out. Dorva immediately clears your encrypted credentials, recent items, favourites, playback progress, search history, and cached catalog. You can also clear app data or uninstall Dorva in your TV settings.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Does Dorva collect my viewing history or personal data?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>No. Dorva runs without ads, analytics SDKs, or developer backend servers. Your watch history and credentials stay on your TV. See the <a class="inline-link" href="privacy.html">Privacy Policy</a> for the full list of local files and direct network connections.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;">&copy; 2026 Dorva. Media player only; no media content is provided.</p>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="#support">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
