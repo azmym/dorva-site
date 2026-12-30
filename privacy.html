@@ -51,21 +51,21 @@
         <h1>Privacy Policy</h1>
         <div class="policy-meta">
           <span>App: Dorva: Live TV &amp; IPTV Player (<code>com.dorva.app</code>)</span>
-          <span>Effective date: December 29, 2026</span>
+          <span>Effective date: December 30, 2026</span>
         </div>
 
         <div class="policy-summary-grid" aria-label="Privacy summary">
           <div class="policy-pill-card">
             <strong>No developer tracking</strong>
-            <span>No ads, no analytics SDKs, and no developer backend servers.</span>
+            <span>No ads, no app-level analytics SDKs, and no developer backend servers.</span>
           </div>
           <div class="policy-pill-card">
             <strong>Encrypted on device</strong>
             <span>Your Xtream login stays on your TV using Android Keystore AES-256.</span>
           </div>
           <div class="policy-pill-card">
-            <strong>One-tap local wipe</strong>
-            <span>Logging out removes saved credentials, recents, favourites, and caches.</span>
+            <strong>Store-handled billing</strong>
+            <span>Optional Dorva Pro subscriptions run through Amazon Appstore or Google Play only.</span>
           </div>
         </div>
       </div>
@@ -79,28 +79,28 @@
             This Privacy Policy explains how Dorva: Live TV &amp; IPTV Player ("Dorva", package ID <code>com.dorva.app</code>) handles information when you use the app on Android TV, Google TV, or Amazon Fire TV.
           </p>
           <p>
-            Dorva is a standalone media player. We do not operate servers that collect your personal data, viewing history, playlists, or account credentials, and we do not sell or rent user data.
+            Dorva is a standalone media player with no built-in channels, streams, or playlists. We do not operate developer servers that collect your personal data, viewing history, playlists, payment details, or account credentials, and we do not sell or rent user data.
           </p>
         </section>
 
         <section class="policy-section" id="developer-collection">
           <h2>2. Data we do not collect</h2>
-          <p>Dorva does not include advertising SDKs, analytics trackers, telemetry services, or third-party crash-reporting SDKs. The developer does not receive:</p>
+          <p>Dorva includes no advertising SDKs, no app-level analytics trackers, and no third-party crash-reporting SDKs. Amazon Appstore and Google Play handle optional Dorva Pro subscription payments without involving a developer server. The developer does not receive:</p>
           <ul>
-            <li>Your name, email address, phone number, or billing details</li>
+            <li>Your name, email address, phone number, payment card, or billing address</li>
             <li>Your Xtream Codes server address, username, or password</li>
             <li>The channels, movies, or series you browse, search, or watch</li>
-            <li>Your device advertising ID, GPS location, camera, or microphone data</li>
+            <li>Your store purchase tokens, receipts, device advertising ID, GPS location, camera, or microphone data</li>
           </ul>
           <p>
-            If you email developer support voluntarily, we use your email address only to reply to your support request.
+            If you email developer support, we use your email address only to reply to your support request.
           </p>
         </section>
 
         <section class="policy-section" id="local-storage">
           <h2>3. Data stored locally on your TV</h2>
           <p>
-            To keep you signed in and make browsing fast on TV hardware, Dorva stores the following data strictly in your device's local app storage:
+            To keep you signed in and make browsing fast on TV hardware, Dorva stores these files in your device's local app storage:
           </p>
 
           <div class="data-table-wrap">
@@ -121,17 +121,22 @@
                 <tr>
                   <td>Catalog &amp; cast photo caches</td>
                   <td>Speed up category browsing and cast thumbnails</td>
-                  <td>Stored in local app storage (<code>content_cache.json</code>, <code>cast_photo_cache.json</code>) and excluded from cloud backups</td>
+                  <td>Stored in local app storage (<code>content_cache.json</code>, <code>cast_photo_cache.json</code>) and excluded from cloud backups and device transfers</td>
                 </tr>
                 <tr>
                   <td>Recents, favourites, playback positions, and search history</td>
                   <td>Show your last 15 watched items, resume playback, and save favourites</td>
-                  <td>Stored locally in private app preferences on your TV</td>
+                  <td>Stored in private app preferences on your TV and excluded from cloud backups and device transfers</td>
                 </tr>
                 <tr>
                   <td>App settings</td>
                   <td>Remember your menu language (English or Arabic), theme, autoplay setting, and preferred audio language</td>
-                  <td>Stored locally in private app preferences on your TV</td>
+                  <td>Stored in private app preferences on your TV</td>
+                </tr>
+                <tr>
+                  <td>Subscription verification timestamps</td>
+                  <td>Keep an active Dorva Pro subscription working during temporary app-store outages (up to 48 hours)</td>
+                  <td>Two non-personal timestamps stored in private app storage (<code>dorva_billing_cache.xml</code>) and excluded from cloud backups and device transfers</td>
                 </tr>
               </tbody>
             </table>
@@ -141,20 +146,20 @@
         <section class="policy-section" id="network-connections">
           <h2>4. Network connections your TV makes</h2>
           <p>
-            Dorva requests the <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions so your TV can connect directly to the following services:
+            Dorva connects over the network to the following services:
           </p>
           <ul>
             <li>
-              <strong>Your IPTV provider server:</strong> Dorva connects directly to the Server URL you enter to verify your Xtream Codes account, fetch your channel and VOD lists, and stream video. Those requests travel directly between your TV and your provider and are governed by your provider's privacy policy.
+              <strong>Your IPTV provider server:</strong> Dorva connects to the Server URL you enter to verify your Xtream Codes account, fetch your channel and VOD lists, and stream video. Those requests travel between your TV and your provider under your provider's privacy policy.
+            </li>
+            <li>
+              <strong>In-app subscriptions (Amazon Appstore and Google Play):</strong> Optional Dorva Pro yearly subscriptions (including the 14-day free trial for eligible accounts) are billed and verified through the Amazon Appstore on Fire TV (Amazon Appstore SDK) or Google Play on Android TV and Google TV (Google Play Billing). Dorva never accesses your payment details and sends no purchase data to any developer server. Amazon handles Fire TV billing under the <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon Privacy Notice</a>. On Android TV and Google TV, Google Play Billing handles checkout, entitlement verification, and built-in Play Billing SDK diagnostics under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can manage or cancel your subscription anytime in <strong>Amazon Account &gt; Memberships &amp; Subscriptions</strong> (Fire TV) or <strong>Google Play &gt; Subscriptions</strong> (Android TV and Google TV).
             </li>
             <li>
               <strong>Wikipedia / Wikimedia REST API:</strong> When you open movie or series details, Dorva may query Wikipedia over HTTPS using public actor names to display cast portraits. Dorva sends only the actor name and a standard app User-Agent header, never your login credentials or personal identifiers. Wikimedia's privacy policy applies to those requests.
             </li>
             <li>
-              <strong>YouTube (Android TV and Google TV only):</strong> When you select the optional Trailer button on Android TV or Google TV, Dorva loads the video using YouTube's embedded player. Using that feature is subject to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The trailer button is hidden on Amazon Fire TV devices.
-            </li>
-            <li>
-              <strong>Platform app stores:</strong> When you install Dorva from the Amazon Appstore or Google Play, Amazon or Google may collect standard store-level diagnostics or entitlement checks according to their own privacy notices.
+              <strong>YouTube (Android TV and Google TV only):</strong> When you select the optional Trailer button on Android TV or Google TV, Dorva loads the video using YouTube's embedded player under the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Amazon Fire TV builds exclude the trailer button and the YouTube player library.
             </li>
           </ul>
         </section>
@@ -162,18 +167,18 @@
         <section class="policy-section" id="deletion">
           <h2>5. Deleting your data</h2>
           <p>
-            Because Dorva does not create or store accounts on developer servers, you control all stored data directly on your TV:
+            Because Dorva stores no user accounts on developer servers, you control all local data on your TV:
           </p>
           <ul>
-            <li><strong>Inside Dorva:</strong> Open <strong>Account</strong> and select <strong>Log out</strong> to wipe your saved credentials, recents, favourites, watch progress, search history, and local caches.</li>
-            <li><strong>In TV system settings:</strong> Go to your device's <strong>Settings &gt; Apps &gt; Dorva</strong> and choose <strong>Clear data</strong> or <strong>Uninstall</strong> to remove every file created by the app.</li>
+            <li><strong>Inside Dorva:</strong> Open <strong>Account</strong> and select <strong>Log out</strong> to wipe your saved Xtream credentials, recents, favourites, watch progress, search history, and local caches. Logging out of an IPTV portal does not cancel your Dorva Pro subscription; cancel or manage billing in your Amazon or Google Play account settings.</li>
+            <li><strong>In TV system settings:</strong> Go to your device's <strong>Settings &gt; Apps &gt; Dorva</strong> and choose <strong>Clear data</strong> or <strong>Uninstall</strong> to remove every local file created by the app, including subscription fallback timestamps.</li>
           </ul>
         </section>
 
         <section class="policy-section" id="children">
           <h2>6. Children's privacy</h2>
           <p>
-            Dorva is intended for general audiences aged 16 and above and is not directed to children under 13. Because Dorva does not collect personal information on developer servers, we do not knowingly collect personal data from children.
+            Dorva is intended for general audiences aged 16 and above and is not directed to children under 13. Because Dorva collects no personal information on developer servers, we do not knowingly collect personal data from children.
           </p>
         </section>
 
